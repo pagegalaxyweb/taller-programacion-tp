@@ -1,3 +1,4 @@
+import os
 from datetime import datetime
 from carga import cargar_telemetria
 from procesamiento import (
@@ -22,7 +23,7 @@ def exportar_reporte(sesiones: list[dict], ruta_salida: str = "reporte_gamesec.t
     pct_sospechoso = round((frecuencias["Sospechoso"] / total) * 100, 2) if total > 0 else 0
     pct_critico = round((frecuencias["Critico"] / total) * 100, 2) if total > 0 else 0
     
-    fecha_actual = datetime.now().strftime("%D/%m/%Y")
+    fecha_actual = datetime.now().strftime("%d/%m/%Y")
     
     # Construir el contenido del reporte
     lineas = []
@@ -95,7 +96,8 @@ def main():
         
         if opcion == "1":
             try:
-                ruta = "gamesec_logs.csv"
+                base_dir = os.path.dirname(os.path.abspath(__file__))
+                ruta = os.path.join(base_dir, "gamesec_logs.csv")
                 sesiones = cargar_telemetria(ruta)
                 dataset_cargado = True
                 print(f"\n[Exito] Dataset cargado correctamente. Total de registros: {len(sesiones)}")

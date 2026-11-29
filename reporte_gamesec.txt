@@ -1,6 +1,6 @@
 REPORTE DE AUDITORIA Y TELEMETRIA - GAMESEC
 =============================================================
-Fecha de generacion: 11/11/26/11/2026
+Fecha de generacion: 28/11/2026
 
 [1] RESUMEN GLOBAL OPERATIVO
 Total de sesiones procesadas: 150
